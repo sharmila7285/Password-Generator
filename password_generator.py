@@ -1,14 +1,31 @@
 import random
 import string
 
-length = int(input("Enter password length: "))
+def generate_password(length):
+    characters = string.ascii_letters + string.digits + string.punctuation
+    password = ''.join(random.choice(characters) for _ in range(length))
+    return password
 
-characters = string.ascii_letters + string.digits + string.punctuation
+print("===== PASSWORD GENERATOR =====")
 
-password = ""
+while True:
+    try:
+        length = int(input("Enter password length: "))
 
-for i in range(length):
-    password += random.choice(characters)
+        if length < 4:
+            print("Password length should be at least 4.")
+            continue
 
-print("\nGenerated Password:")
-print(password)
+        password = generate_password(length)
+
+        print("\nGenerated Password:")
+        print(password)
+
+        choice = input("\nGenerate another password? (y/n): ").lower()
+
+        if choice != "y":
+            print("Thank you for using Password Generator!")
+            break
+
+    except ValueError:
+        print("Please enter a valid number.")
